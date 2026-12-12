@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio · Invoice maker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><i>◩</i> Folio</strong><button id="clear">Clear</button
+      ><button id="print">Print / Save PDF ↗</button>
+    </header>
+    <main>
+      <aside>
+        <h1>Invoice studio</h1>
+        <p>Edit the paper directly. Your draft stays in this browser.</p>
+        <div class="label">Accent</div>
+        <div id="colors">
+          <button aria-label="Cobalt" data-color="#3449d5"></button
+          ><button aria-label="Jade" data-color="#026450"></button
+          ><button aria-label="Berry" data-color="#ac2850"></button
+          ><button aria-label="Graphite" data-color="#272832"></button>
+        </div>
+        <label
+          >Currency<select id="currency">
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+            <option>CAD</option>
+            <option>INR</option>
+          </select></label
+        >
+        <label
+          >Tax rate (%)<input id="tax" type="number" min="0" max="100" step=".01" value="0"
+        /></label>
+        <output id="total"></output>
+        <small id="status" role="status"></small>
+      </aside>
+      <form>
+        <div class="row">
+          <h2>Invoice</h2>
+          <input aria-label="Invoice number" id="number" value="INV-024" placeholder="INV-001" />
+        </div>
+        <div class="row dates">
+          <label>Issued<input type="date" required id="issued" /></label
+          ><label>Due<input type="date" required id="due" /></label>
+        </div>
+        <div class="row parties">
+          <label
+            >From<textarea id="from" rows="3" placeholder="Your name and email">
+Orbit Studio
+hello@orbit.example</textarea></label
+          ><label
+            >Bill to<textarea id="to" rows="3" placeholder="Client details">
+Studio Mora
+billing@mora.example</textarea>
+          </label>
+        </div>
+        <div class="grid head">
+          <span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span>
+        </div>
+        <div id="lines"></div>
+        <button type="button" id="add">＋ Add item</button>
+        <div class="summary">
+          <div class="row">Subtotal <span id="sub"></span></div>
+          <div class="row"><span id="taxlabel">Tax</span><span id="taxamount"></span></div>
+          <div class="row final">Total <span id="amount"></span></div>
+        </div>
+        <label
+          >Notes<textarea id="note" rows="2" placeholder="Payment instructions">
+Thanks for supporting independent design.</textarea>
+        </label>
+      </form>
+    </main>
+    <template>
+      <div class="grid item">
+        <input aria-label="Description" placeholder="Service" required />
+        <input aria-label="Quantity" type="number" step=".01" min=".01" max="9999" required />
+        <input aria-label="Unit price" type="number" step=".01" min="0" max="999999" required />
+        <span></span>
+        <button type="button" aria-label="Remove item">×</button>
+      </div>
+    </template>
+  </body>
+</html>

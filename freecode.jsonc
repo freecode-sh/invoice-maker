@@ -1,0 +1,52 @@
+{
+  "template": {
+    "slug": "invoice-maker",
+    "title": "Folio",
+    "kind": "Freelance invoice maker",
+    "description": "Turn your rates and hours into a printable invoice. Edit line items on the page and save a PDF with your browser.",
+    "overview": {
+      "about": "Create an invoice for a freelance project without setting up a database. Edit the sender, client, dates and payment note directly on the paper. Use app.js to customize the sample services and default due date.",
+      "includes": [
+        "Automatic subtotals and tax calculations",
+        "Local draft storage",
+        "Five currency formats and four accent colors"
+      ]
+    },
+    "tags": [
+      "Small business",
+      "Finance",
+      "Apps"
+    ],
+    "cover": {
+      "path": "docs/art/cover.webp",
+      "caption": "Folio cover"
+    },
+    "screenshots": [
+      {
+        "path": "docs/art/desktop.webp",
+        "caption": "Folio on desktop",
+        "dimensions": {
+          "width": 1280,
+          "height": 850
+        }
+      },
+      {
+        "path": "docs/art/mobile.webp",
+        "caption": "Folio on mobile",
+        "dimensions": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": "Where are invoice drafts saved?",
+        "answer": "One draft is stored in the current browser when local storage is available. Save a PDF before clearing the form or changing devices."
+      }
+    ]
+  },
+  "workspace": {
+    "runtime": "worker"
+  }
+}
